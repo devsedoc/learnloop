@@ -1,4 +1,3 @@
-
 # Learnloop
 
 A course platform where students buy and take video courses, and instructors build, publish and track their own.
@@ -15,7 +14,12 @@ This project uses a React frontend and an Express backend connected to MongoDB.
 
 ## Background
 
-This project started from a MERN course. I then redesigned every page (new UI, responsive course player, settings, course editor and auth screens), fixed bugs I found along the way, and fixed the catalogue API.
+This project started from a MERN course (the StudyNotion project). I then redesigned every page (new UI, responsive course player, settings, course editor and auth screens), fixed bugs I found along the way, and fixed the catalogue API.
+
+Security bugs I found and fixed in the original code:
+
+- **Password hashes in API responses.** User objects were sent back with the password hash and reset token. The User model now removes them in a `toJSON` transform, so they never leave the server.
+- **Faulty instructor approval check.** Signup compared an empty string to `"Instructor"`, so every new user was marked approved. It now checks `accountType`.
 
 ## Features
 
@@ -26,10 +30,18 @@ This project started from a MERN course. I then redesigned every page (new UI, r
 - **Course content:** Organize courses into sections and subsections.
 - **Media uploads:** Cloudinary integration for supported media uploads.
 - **Email notifications:** Email verification and account-related notifications.
+- **Payments:** Razorpay checkout, with the payment signature verified on the server before a student is enrolled.
 - **Reviews and ratings:** Students rate courses and leave a review.
 - **Responsive interface:** React-based user interface styled with Tailwind CSS.
 
-> Payment integration is currently disabled unless valid Razorpay credentials are configured.
+> To use payments when running locally, add your own Razorpay keys (`RAZORPAY_KEY`, `RAZORPAY_SECRET`).
+
+## Deployment
+
+- **Frontend:** Vercel
+- **Backend:** Render
+
+Render's free tier blocks SMTP ports, so in production email is sent through the Gmail API over HTTPS. When the Gmail API variables are not set (for example, locally), it falls back to Gmail SMTP through Nodemailer.
 
 ## Tech Stack
 
@@ -38,10 +50,11 @@ This project started from a MERN course. I then redesigned every page (new UI, r
 | Frontend | React, Redux Toolkit, Tailwind CSS |
 | Backend | Node.js, Express.js |
 | Database | MongoDB, Mongoose |
-| Authentication | JWT, bcrypt |
-| Email | Nodemailer |
+| Authentication | JWT, bcrypt, OTP email verification |
+| Email | Gmail API (production), Nodemailer SMTP (local fallback) |
 | Media storage | Cloudinary |
-| Payments | Razorpay integration (optional configuration) |
+| Payments | Razorpay |
+| Hosting | Vercel (frontend), Render (backend) |
 | Development tools | Git, npm, Nodemon |
 
 ## Project Structure
@@ -50,19 +63,19 @@ This project started from a MERN course. I then redesigned every page (new UI, r
 learnloop/
 ├── public/
 ├── src/
-│   ├── components/
-│   ├── pages/
-│   ├── services/
-│   ├── slices/
-│   └── utils/
+│ ├── components/
+│ ├── pages/
+│ ├── services/
+│ ├── slices/
+│ └── utils/
 ├── server/
-│   ├── config/
-│   ├── controllers/
-│   ├── mail/
-│   ├── middleware/
-│   ├── models/
-│   ├── routes/
-│   └── utils/
+│ ├── config/
+│ ├── controllers/
+│ ├── mail/
+│ ├── middleware/
+│ ├── models/
+│ ├── routes/
+│ └── utils/
 ├── .gitignore
 ├── package.json
 └── README.md
@@ -74,11 +87,11 @@ learnloop/
 
 Install the following:
 
-- Node.js and npm
+- Node.js 18 or newer, and npm
 - A MongoDB database (MongoDB Atlas or a local MongoDB instance)
 - Git
 
-Optional services such as Cloudinary, Gmail SMTP, and Razorpay require their own credentials.
+Optional services such as Cloudinary, Gmail (API or SMTP), and Razorpay require their own credentials.
 
 ### 1. Clone the repository
 
@@ -105,24 +118,25 @@ cd ..
 
 ### 3. Configure environment variables
 
-Create the required environment files locally. Use the provided example configuration as a reference:
-
-```text
-server/.env.example
-```
-
-Create `server/.env` and configure the variables required by the backend, such as:
+Copy `server/.env.example` to `server/.env` and fill in the values. The main ones:
 
 ```env
 PORT=4000
 MONGODB_URL=your_mongodb_connection_string
 JWT_SECRET=your_private_jwt_secret
-MAIL_HOST=smtp.gmail.com
+
+# Local email (Gmail SMTP)
 MAIL_USER=your_email_address
 MAIL_PASS=your_email_app_password
+
+# Production email (Gmail API over HTTPS); if these are set, they are used instead of SMTP
+GMAIL_CLIENT_ID=your_google_oauth_client_id
+GMAIL_CLIENT_SECRET=your_google_oauth_client_secret
+GMAIL_REFRESH_TOKEN=your_refresh_token
+MAIL_FROM=you@gmail.com
 ```
 
-Configure any additional Cloudinary and payment variables required by the features you want to enable. Check the backend configuration files for their exact variable names.
+Cloudinary, Razorpay, `FRONTEND_URL` and `CORS_ORIGINS` are also listed in `server/.env.example`.
 
 **Never commit real passwords, API secrets, database connection strings, or private tokens to GitHub.**
 
@@ -149,11 +163,11 @@ For a fresh installation, use the example environment file to understand which s
 
 ## Future Improvements
 
-- Deploy the frontend and backend with production-ready environment configuration.
+- Add an admin flow to approve new instructors (the `approved` flag is now set correctly but not yet checked anywhere).
 - Add automated tests for authentication and course-management workflows.
-- Improve API validation, error handling, and security.
+- Improve API validation and error handling.
 - Add a public demo with sample courses and screenshots.
-- Improve accessibility and mobile responsiveness.
+- Improve accessibility.
 - Add CI checks for formatting, linting, and builds.
 
 ## Author
@@ -162,9 +176,9 @@ For a fresh installation, use the example environment file to understand which s
 
 GitHub: [@devsedoc](https://github.com/devsedoc)
 
-## License and Attribution
+## Attribution
 
-Review the original project's license and attribution requirements before redistributing or publishing a modified version. Add the applicable license information here.
+This project started from the StudyNotion project in a MERN course. Check the original course's terms before reusing that code.
 
 ---
 
