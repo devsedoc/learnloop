@@ -70,3 +70,9 @@ export const settingsEndpoints = {
   CHANGE_PASSWORD_API: BASE_URL + "/auth/changepassword",
   DELETE_PROFILE_API: BASE_URL + "/profile/deleteProfile",
 }
+
+// AI DRAFTING API
+export const aiEndpoints = {
+  AI_STATUS_API: BASE_URL + "/ai/status",
+  AI_COURSE_DRAFT_API: BASE_URL + "/ai/course-draft",
+}

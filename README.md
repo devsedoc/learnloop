@@ -27,9 +27,28 @@ This project started from a MERN course. I then redesigned every page (new UI, r
 - **Media uploads:** Cloudinary integration for supported media uploads.
 - **Email notifications:** Email verification and account-related notifications.
 - **Reviews and ratings:** Students rate courses and leave a review.
+- **AI course drafting:** In the course editor, instructors can draft the short description and "what you'll learn" points from the course title, then edit them before saving.
 - **Responsive interface:** React-based user interface styled with Tailwind CSS.
 
 > Payment integration is currently disabled unless valid Razorpay credentials are configured.
+
+## AI in this project
+
+### In the product
+
+The course editor has a **Draft description with AI** button under the title field.
+
+- The browser never sees the API key. The button calls `POST /api/v1/ai/course-draft` on the Express server, and only signed-in instructors can use it.
+- The prompt asks for a short card description and 4 to 6 learning points, each starting with a verb, with no hype words and nothing the title doesn't support.
+- The response is constrained to a JSON schema, so the form always gets a `description` string and a list of points it can drop straight into the fields.
+- The draft only fills the fields. The instructor reads and edits it before anything is saved, and the button asks before it overwrites text they already wrote.
+- Without `ANTHROPIC_API_KEY` in `server/.env`, `GET /api/v1/ai/status` reports the feature as off and the button is hidden. Nothing else changes.
+
+Code: `server/controllers/Ai.js`, `server/routes/Ai.js`, `src/services/operations/aiAPI.js` and `CourseInformationForm.jsx`.
+
+### In how it was built
+
+I use AI coding assistants as part of my day-to-day UI work on this project: to find my way around code I didn't write, to plan a change before making it, and to draft components that I then review, test and adjust. Every change still goes through me, and through Git on its own branch.
 
 ## Tech Stack
 
@@ -42,6 +61,7 @@ This project started from a MERN course. I then redesigned every page (new UI, r
 | Email | Nodemailer |
 | Media storage | Cloudinary |
 | Payments | Razorpay integration (optional configuration) |
+| AI | Anthropic API with structured JSON output (optional configuration) |
 | Development tools | Git, npm, Nodemon |
 
 ## Project Structure
@@ -122,7 +142,7 @@ MAIL_USER=your_email_address
 MAIL_PASS=your_email_app_password
 ```
 
-Configure any additional Cloudinary and payment variables required by the features you want to enable. Check the backend configuration files for their exact variable names.
+To turn on AI course drafting, also set `ANTHROPIC_API_KEY`. Configure any additional Cloudinary and payment variables required by the features you want to enable. Check the backend configuration files for their exact variable names.
 
 **Never commit real passwords, API secrets, database connection strings, or private tokens to GitHub.**
 
