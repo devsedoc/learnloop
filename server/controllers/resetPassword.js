@@ -26,7 +26,7 @@ exports.resetPasswordToken = async (req, res) => {
 
     // Frontend URL comes from env (FRONTEND_URL on Render), no trailing slash
     const frontendUrl = (
-      process.env.FRONTEND_URL || "https://studynotion-eduplat.vercel.app"
+      process.env.FRONTEND_URL || "https://learnloop-devsedoc.vercel.app"
     ).replace(/\/$/, "")
     const url = `${frontendUrl}/update-password/${token}`
 
