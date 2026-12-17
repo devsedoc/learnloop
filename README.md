@@ -54,7 +54,8 @@ The course editor has a **Draft description with AI** button under the title fie
 - The prompt asks for a short card description and 4 to 6 learning points, each starting with a verb, with no hype words and nothing the title doesn't support.
 - The response is constrained to a JSON schema, so the form always gets a `description` string and a list of points it can drop straight into the fields.
 - The draft only fills the fields. The instructor reads and edits it before anything is saved, and the button asks before it overwrites text they already wrote.
-- Without `ANTHROPIC_API_KEY` in `server/.env`, `GET /api/v1/ai/status` reports the feature as off and the button is hidden. Nothing else changes.
+- It works with a free Google Gemini key (`GEMINI_API_KEY`) or a paid Anthropic key (`ANTHROPIC_API_KEY`). Gemini is called through its REST API with `fetch`, so no extra package is needed.
+- With neither key in `server/.env`, `GET /api/v1/ai/status` reports the feature as off and the button is hidden. Nothing else changes.
 
 Code: `server/controllers/Ai.js`, `server/routes/Ai.js`, `src/services/operations/aiAPI.js` and `CourseInformationForm.jsx`.
 
@@ -73,7 +74,7 @@ I use AI coding assistants as part of my day-to-day UI work on this project: to 
 | Email | Gmail API (production), Nodemailer SMTP (local fallback) |
 | Media storage | Cloudinary |
 | Payments | Razorpay |
-| AI | Anthropic API with structured JSON output (optional configuration) |
+| AI | Google Gemini API (free tier) or Anthropic API, with structured JSON output (optional) |
 | Hosting | Vercel (frontend), Render (backend) |
 | Development tools | Git, npm, Nodemon |
 
@@ -156,7 +157,7 @@ GMAIL_REFRESH_TOKEN=your_refresh_token
 MAIL_FROM=you@gmail.com
 ```
 
-Cloudinary, Razorpay, `FRONTEND_URL` and `CORS_ORIGINS` are also listed in `server/.env.example`. To turn on AI course drafting, also set `ANTHROPIC_API_KEY`.
+Cloudinary, Razorpay, `FRONTEND_URL` and `CORS_ORIGINS` are also listed in `server/.env.example`. To turn on AI course drafting, also set `GEMINI_API_KEY` (free from Google AI Studio).
 
 **Never commit real passwords, API secrets, database connection strings, or private tokens to GitHub.**
 
