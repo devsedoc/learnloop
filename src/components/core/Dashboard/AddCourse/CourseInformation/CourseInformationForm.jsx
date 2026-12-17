@@ -1,8 +1,13 @@
 import { useEffect, useState } from "react"
 import { useForm } from "react-hook-form"
 import { toast } from "react-hot-toast"
+import { HiOutlineSparkles } from "react-icons/hi"
 import { useDispatch, useSelector } from "react-redux"
 
+import {
+  draftCourseCopy,
+  fetchAiEnabled,
+} from "../../../../../services/operations/aiAPI"
 import {
   addCourseDetails,
   editCourseDetails,
@@ -42,6 +47,52 @@ export default function CourseInformationForm() {
   const { course, editCourse } = useSelector((state) => state.course)
   const [saving, setSaving] = useState(false)
   const [categories, setCategories] = useState(null)
+  const [aiEnabled, setAiEnabled] = useState(false)
+  const [drafting, setDrafting] = useState(false)
+
+  useEffect(() => {
+    fetchAiEnabled().then(setAiEnabled)
+  }, [])
+
+  // Fill the description and "what you'll learn" fields from the title.
+  // The instructor reviews and edits the text before saving.
+  const draftWithAi = async () => {
+    const {
+      courseTitle,
+      courseCategory,
+      courseTags,
+      courseShortDesc,
+      courseBenefits,
+    } = getValues()
+    if (!courseTitle?.trim()) {
+      toast.error("Write a title first. The draft is based on it.")
+      return
+    }
+    if (
+      (courseShortDesc?.trim() || courseBenefits?.trim()) &&
+      !window.confirm(
+        "Replace the description and learning points you already wrote?"
+      )
+    ) {
+      return
+    }
+    const categoryName = categories?.find((c) => c._id === courseCategory)?.name
+    setDrafting(true)
+    try {
+      const draft = await draftCourseCopy(
+        { title: courseTitle, category: categoryName, tags: courseTags },
+        token
+      )
+      setValue("courseShortDesc", draft.description, { shouldValidate: true })
+      setValue("courseBenefits", draft.whatYouWillLearn, {
+        shouldValidate: true,
+      })
+      toast.success("Draft added. Read it and edit anything that isn't right.")
+    } catch (error) {
+      toast.error(error.message)
+    }
+    setDrafting(false)
+  }
 
   useEffect(() => {
     if (editCourse) {
@@ -144,16 +195,40 @@ export default function CourseInformationForm() {
     toast.error("Some fields need fixing. They're marked below.")
 
   return (
-    <form onSubmit={handleSubmit(onSubmit, onInvalid)} noValidate className="space-y-7">
+    <form
+      onSubmit={handleSubmit(onSubmit, onInvalid)}
+      noValidate
+      className="space-y-7"
+    >
       <p className="text-sm text-richblack-100">All fields are required.</p>
 
-      <FormField id="courseTitle" label="Title" error={errors.courseTitle && "Give the course a title."}>
+      <FormField
+        id="courseTitle"
+        label="Title"
+        error={errors.courseTitle && "Give the course a title."}
+      >
         <input
           id="courseTitle"
           placeholder="For example, React from the Ground Up"
           {...register("courseTitle", { required: true })}
           className="form-style w-full"
         />
+        {aiEnabled && (
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={draftWithAi}
+              disabled={drafting || saving}
+              className="flex items-center gap-2 rounded-lg border border-richblack-600 px-3 py-1.5 text-sm text-richblack-5 transition-colors hover:bg-richblack-800 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              <HiOutlineSparkles aria-hidden="true" />
+              {drafting ? "Drafting..." : "Draft description with AI"}
+            </button>
+            <span className="text-xs text-richblack-300">
+              Fills the description and learning points below from your title.
+            </span>
+          </div>
+        )}
       </FormField>
 
       <FormField
@@ -191,7 +266,8 @@ export default function CourseInformationForm() {
                 required: "Enter a price, or 0 for free.",
                 valueAsNumber: true,
                 validate: (v) =>
-                  (Number.isFinite(v) && v >= 0) || "Enter a price of 0 or more.",
+                  (Number.isFinite(v) && v >= 0) ||
+                  "Enter a price of 0 or more.",
               })}
               className="form-style w-full !pl-8"
             />
@@ -269,7 +345,13 @@ export default function CourseInformationForm() {
         <IconBtn
           type="submit"
           disabled={saving}
-          text={saving ? "Saving..." : editCourse ? "Save and continue" : "Create draft and continue"}
+          text={
+            saving
+              ? "Saving..."
+              : editCourse
+              ? "Save and continue"
+              : "Create draft and continue"
+          }
         />
         {editCourse && (
           <IconBtn
