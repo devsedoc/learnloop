@@ -50,6 +50,8 @@ Render's free tier blocks SMTP ports, so in production email is sent through the
 
 The course editor has a **Draft description with AI** button under the title field.
 
+**Try it:** sign up on the [live site](https://learnloop-devsedoc.vercel.app) as an **Instructor**, open **Add Course**, type a title and click the button. Student accounts don't see the course editor.
+
 - The browser never sees the API key. The button calls `POST /api/v1/ai/course-draft` on the Express server, and only signed-in instructors can use it.
 - The prompt asks for a short card description and 4 to 6 learning points, each starting with a verb, with no hype words and nothing the title doesn't support.
 - The response is constrained to a JSON schema, so the form always gets a `description` string and a list of points it can drop straight into the fields.
