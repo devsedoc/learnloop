@@ -30,12 +30,12 @@ Security bugs I found and fixed in the original code:
 - **Course content:** Organize courses into sections and subsections.
 - **Media uploads:** Cloudinary integration for supported media uploads.
 - **Email notifications:** Email verification and account-related notifications.
-- **Payments:** Razorpay checkout, with the payment signature verified on the server before a student is enrolled.
+- **Payments:** Razorpay checkout. The server records what each order is for, checks the signature and the captured payment with Razorpay, and enrolls the student only in the courses on that order.
 - **Reviews and ratings:** Students rate courses and leave a review.
 - **AI course drafting:** In the course editor, instructors can draft the short description and "what you'll learn" points from the course title, then edit them before saving.
 - **Responsive interface:** React-based user interface styled with Tailwind CSS.
 
-> To use payments when running locally, add your own Razorpay keys (`RAZORPAY_KEY`, `RAZORPAY_SECRET`).
+> To use payments, set your own Razorpay keys (`RAZORPAY_KEY`, `RAZORPAY_SECRET`) on the server. The site gets the public key from the server, so it needs no key of its own. Use test keys (`rzp_test_...`) unless you mean to take real money.
 
 ## Deployment
 
@@ -177,6 +177,17 @@ The development servers should be available at:
 - Backend: http://localhost:4000
 
 Make sure MongoDB is reachable and the required environment variables are configured before testing backend features.
+
+## Tests
+
+The server tests cover payment verification and check that passwords and tokens stay out of the logs. Razorpay and email are faked, and MongoDB must be running on your computer:
+
+```bash
+cd server
+npm test
+```
+
+They use a temporary database and delete it afterwards. If MongoDB isn't on port 27017, set `TEST_MONGODB_URL`.
 
 ## Environment Configuration
 
