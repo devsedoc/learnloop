@@ -112,7 +112,7 @@ exports.getAllRatingReview = async (req, res) => {
       .sort({ rating: "desc" })
       .populate({
         path: "user",
-        select: "firstName lastName email image", // Specify the fields you want to populate from the "Profile" model
+        select: "firstName lastName image", // Public route, so no email
       })
       .populate({
         path: "course",
