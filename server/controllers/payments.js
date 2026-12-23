@@ -15,6 +15,7 @@ const {
 } = require("../mail/templates/paymentSuccessEmail");
 
 const CourseProgress = require("../models/CourseProgress");
+const PaymentOrder = require("../models/PaymentOrder");
 
 // Check whether payment configuration is available
 const isPaymentConfigured = () => {
@@ -100,9 +101,19 @@ exports.capturePayment = async (req, res) => {
 
     const paymentResponse = await instance.orders.create(options);
 
+    await PaymentOrder.create({
+      orderId: paymentResponse.id,
+      userId,
+      courses,
+      amount: options.amount,
+      currency: options.currency,
+    });
+
     return res.status(200).json({
       success: true,
       data: paymentResponse,
+      // The public key ID, which checkout needs to open. Never the secret.
+      key: process.env.RAZORPAY_KEY,
     });
   } catch (error) {
     console.error("Payment order creation failed:", error.message);
@@ -114,7 +125,13 @@ exports.capturePayment = async (req, res) => {
   }
 };
 
-// Verify payment signature
+const sameCourses = (a, b) => {
+  const first = new Set(a.map(String));
+  const second = new Set(b.map(String));
+  return first.size === second.size && [...first].every((id) => second.has(id));
+};
+
+// Verify the payment with Razorpay, then enroll the student
 exports.verifyPayment = async (req, res) => {
   if (!isPaymentConfigured()) {
     return res.status(503).json({
@@ -175,18 +192,61 @@ exports.verifyPayment = async (req, res) => {
       });
     }
 
-    // IMPORTANT:
-    // Before production use, verify through Razorpay's API that this
-    // order belongs to this user, has the expected amount and currency,
-    // and that the payment is captured. Also make enrollment idempotent.
-    await enrollStudents(courses, userId);
+    // The signature only proves that this payment belongs to this order.
+    // Who placed the order, and for which courses, comes from our own record.
+    const order = await PaymentOrder.findOne({
+      orderId: razorpay_order_id,
+      userId,
+    });
+
+    if (!order || !sameCourses(order.courses, courses)) {
+      return res.status(400).json({
+        success: false,
+        message: "Payment does not match this order",
+      });
+    }
+
+    let payment = await instance.payments.fetch(razorpay_payment_id);
+
+    if (
+      payment.order_id !== order.orderId ||
+      Number(payment.amount) !== order.amount ||
+      payment.currency !== order.currency
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Payment does not match this order",
+      });
+    }
+
+    // Razorpay refunds authorized payments that are never captured, so capture
+    // before enrolling. If that fails (auto-capture may have got there first),
+    // read the status again.
+    if (payment.status === "authorized") {
+      payment = await instance.payments
+        .capture(razorpay_payment_id, order.amount, order.currency)
+        .catch(() => instance.payments.fetch(razorpay_payment_id));
+    }
+
+    if (payment.status !== "captured") {
+      return res.status(400).json({
+        success: false,
+        message: "Payment is not complete",
+      });
+    }
+
+    await enrollStudents(order.courses, userId);
 
     return res.status(200).json({
       success: true,
-      message: "Payment signature verified",
+      message: "Payment verified",
     });
   } catch (error) {
-    console.error("Payment verification failed:", error.message);
+    // Razorpay's SDK rejects with { error: { description } }, not an Error
+    console.error(
+      "Payment verification failed:",
+      error.message || error.error?.description
+    );
 
     return res.status(500).json({
       success: false,
@@ -280,17 +340,11 @@ const enrollStudents = async (courses, userId) => {
       continue;
     }
 
-    const courseProgress = await CourseProgress.create({
-      courseID: courseId,
-      userId,
-      completedVideos: [],
-    });
-
-    await Course.findByIdAndUpdate(courseId, {
-      $addToSet: {
-        studentsEnroled: userId,
-      },
-    });
+    const courseProgress = await CourseProgress.findOneAndUpdate(
+      { courseID: courseId, userId },
+      { $setOnInsert: { completedVideos: [] } },
+      { upsert: true, new: true }
+    );
 
     await User.findByIdAndUpdate(userId, {
       $addToSet: {
@@ -298,6 +352,17 @@ const enrollStudents = async (courses, userId) => {
         courseProgress: courseProgress._id,
       },
     });
+
+    // Last, so that if a step above fails, a retry does the whole course again.
+    // If two requests race, only the one that adds the student sends the email.
+    const { modifiedCount } = await Course.updateOne(
+      { _id: courseId, studentsEnroled: { $ne: userId } },
+      { $addToSet: { studentsEnroled: userId } }
+    );
+
+    if (!modifiedCount) {
+      continue;
+    }
 
     const enrolledStudent = await User.findById(userId);
 
