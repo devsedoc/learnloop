@@ -94,7 +94,7 @@ async function draftWithAnthropic(details) {
     // fallbacks: "default" lets the API retry on another model if this one
     // declines, instead of the instructor just seeing an error.
     const response = await client.beta.messages.create({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       betas: ["server-side-fallback-2026-07-01"],
       fallbacks: "default",
       max_tokens: 16000,
@@ -114,6 +114,13 @@ async function draftWithAnthropic(details) {
     }
     if (response.stop_reason === "max_tokens") {
       throw new DraftError(502, "The AI reply was cut off. Try again.")
+    }
+    // The reply never matched OUTPUT_SCHEMA, so its JSON may be incomplete.
+    if (response.stop_reason === "schema_enforcement_failed") {
+      throw new DraftError(
+        502,
+        "The AI reply was not in the expected format. Try again."
+      )
     }
     const text = response.content.find((b) => b.type === "text")?.text
     return JSON.parse(text)
