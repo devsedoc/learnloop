@@ -49,7 +49,7 @@ const {
   getProgressPercentage,
 } = require("../controllers/courseProgress")
 // Importing Middlewares
-const { auth, isInstructor, isStudent, isAdmin } = require("../middleware/auth")
+const { auth, isInstructor, ownsCourse, isStudent, isAdmin } = require("../middleware/auth")
 
 // ********************************************************************************************************
 //                                      Course routes
@@ -60,17 +60,17 @@ router.post("/createCourse", auth, isInstructor, createCourse)
 // Edit Course routes
 router.post("/editCourse", auth, isInstructor, editCourse)
 //Add a Section to a Course
-router.post("/addSection", auth, isInstructor, createSection)
+router.post("/addSection", auth, isInstructor, ownsCourse("courseId"), createSection)
 // Update a Section
-router.post("/updateSection", auth, isInstructor, updateSection)
+router.post("/updateSection", auth, isInstructor, ownsCourse("courseId", "sectionId"), updateSection)
 // Delete a Section
-router.post("/deleteSection", auth, isInstructor, deleteSection)
+router.post("/deleteSection", auth, isInstructor, ownsCourse("courseId", "sectionId"), deleteSection)
 // Edit Sub Section
-router.post("/updateSubSection", auth, isInstructor, updateSubSection)
+router.post("/updateSubSection", auth, isInstructor, ownsCourse("sectionId", "subSectionId"), updateSubSection)
 // Delete Sub Section
-router.post("/deleteSubSection", auth, isInstructor, deleteSubSection)
+router.post("/deleteSubSection", auth, isInstructor, ownsCourse("sectionId", "subSectionId"), deleteSubSection)
 // Add a Sub Section to a Section
-router.post("/addSubSection", auth, isInstructor, createSubSection)
+router.post("/addSubSection", auth, isInstructor, ownsCourse("sectionId"), createSubSection)
 // Get all Courses Under a Specific Instructor
 router.get("/getInstructorCourses", auth, isInstructor, getInstructorCourses)
 // Get all Registered Courses

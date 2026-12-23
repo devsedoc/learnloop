@@ -1,7 +1,10 @@
 // Importing required modules
 const jwt = require("jsonwebtoken");
 const dotenv = require("dotenv");
+const mongoose = require("mongoose");
 const User = require("../models/User");
+const Course = require("../models/Course");
+const Section = require("../models/Section");
 // Configuring dotenv to load environment variables from .env file
 dotenv.config();
 
@@ -89,5 +92,48 @@ exports.isInstructor = async (req, res, next) => {
 		return res
 			.status(500)
 			.json({ success: false, message: `User Role Can't be Verified` });
+	}
+};
+
+// Being an instructor isn't enough to change a course: it has to be your own.
+// Pass the IDs the route uses. They must all be sent, and must belong together:
+// the lesson in the section, the section in the course, the course to this user.
+exports.ownsCourse = (...idFields) => async (req, res, next) => {
+	try {
+		const ids = {};
+		for (const field of idFields) {
+			const id = req.body[field];
+			// Only plain ID strings, so a query object like {"$ne": null} can't get in
+			if (typeof id !== "string" || !mongoose.isValidObjectId(id)) {
+				return res
+					.status(400)
+					.json({ success: false, message: `Missing or invalid ${field}` });
+			}
+			ids[field] = id;
+		}
+
+		const course = await Course.exists({
+			instructor: req.user.id,
+			...(ids.courseId && { _id: ids.courseId }),
+			...(ids.sectionId && { courseContent: ids.sectionId }),
+		});
+		const lessonInSection =
+			!ids.subSectionId ||
+			(await Section.exists({
+				_id: ids.sectionId,
+				subSection: ids.subSectionId,
+			}));
+
+		if (!course || !lessonInSection) {
+			return res.status(403).json({
+				success: false,
+				message: "You can only change your own course",
+			});
+		}
+		next();
+	} catch (error) {
+		return res
+			.status(500)
+			.json({ success: false, message: "Could not check who owns this course" });
 	}
 };
