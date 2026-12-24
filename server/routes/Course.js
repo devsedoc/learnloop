@@ -49,7 +49,7 @@ const {
   getProgressPercentage,
 } = require("../controllers/courseProgress")
 // Importing Middlewares
-const { auth, isInstructor, ownsCourse, isStudent, isAdmin } = require("../middleware/auth")
+const { auth, isInstructor, ownsCourse, isStudent, isAdmin, notDemo } = require("../middleware/auth")
 
 // ********************************************************************************************************
 //                                      Course routes
@@ -98,7 +98,7 @@ router.post("/getCategoryPageDetails", categoryPageDetails)
 // ********************************************************************************************************
 //                                      Rating and Review
 // ********************************************************************************************************
-router.post("/createRating", auth, isStudent, createRating)
+router.post("/createRating", auth, notDemo, isStudent, createRating)
 router.get("/getAverageRating", getAverageRating)
 router.get("/getReviews", getAllRatingReview)
 

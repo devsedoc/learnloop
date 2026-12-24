@@ -12,6 +12,12 @@ Learnloop is a web-based learning platform with separate experiences for student
 
 This project uses a React frontend and an Express backend connected to MongoDB.
 
+## Try it
+
+On the [login page](https://learnloop-devsedoc.vercel.app/login), choose **Try the demo account**. It opens a shared student account with two courses, no sign-up needed. The server stops that account from changing its details, paying or posting reviews.
+
+The backend is on a free plan that sleeps when idle, so the first visit can take up to a minute.
+
 ## Background
 
 This project started from a MERN course (the StudyNotion project). I then redesigned every page (new UI, responsive course player, settings, course editor and auth screens), fixed bugs I found along the way, and fixed the catalogue API.
@@ -200,7 +206,7 @@ For a fresh installation, use the example environment file to understand which s
 - Add an admin flow to approve new instructors (the `approved` flag is now set correctly but not yet checked anywhere).
 - Add automated tests for authentication and course-management workflows.
 - Improve API validation and error handling.
-- Add a public demo with sample courses and screenshots.
+- Add screenshots.
 - Improve accessibility.
 - Add CI checks for formatting, linting, and builds.
 

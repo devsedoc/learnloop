@@ -7,12 +7,13 @@ const {
   verifyPayment,
   sendPaymentSuccessEmail,
 } = require("../controllers/payments")
-const { auth, isInstructor, isStudent, isAdmin } = require("../middleware/auth")
-router.post("/capturePayment", auth, isStudent, capturePayment)
-router.post("/verifyPayment", auth, isStudent, verifyPayment)
+const { auth, isInstructor, isStudent, isAdmin, notDemo } = require("../middleware/auth")
+router.post("/capturePayment", auth, notDemo, isStudent, capturePayment)
+router.post("/verifyPayment", auth, notDemo, isStudent, verifyPayment)
 router.post(
   "/sendPaymentSuccessEmail",
   auth,
+  notDemo,
   isStudent,
   sendPaymentSuccessEmail
 )

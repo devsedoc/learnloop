@@ -4,6 +4,7 @@ const OTP = require("../models/OTP")
 const jwt = require("jsonwebtoken")
 const otpGenerator = require("otp-generator")
 const mailSender = require("../utils/mailSender")
+const { prepareDemoUser } = require("../utils/demoAccount")
 const { passwordUpdated } = require("../mail/templates/passwordUpdate")
 const Profile = require("../models/Profile")
 const emailVerificationTemplate = require("../mail/templates/emailVerificationTemplate")
@@ -186,6 +187,26 @@ exports.login = async (req, res) => {
     })
   }
 }
+
+// Opens the shared demo student account, no password needed
+exports.demoLogin = async (req, res) => {
+  try {
+    const user = await prepareDemoUser()
+    const token = jwt.sign(
+      { email: user.email, id: user._id },
+      process.env.JWT_SECRET,
+      { expiresIn: "24h" }
+    )
+    return res.status(200).json({ success: true, token, user })
+  } catch (error) {
+    console.error(error)
+    return res.status(500).json({
+      success: false,
+      message: "Could not open the demo account. Please try again.",
+    })
+  }
+}
+
 // Send OTP For Email Verification
 exports.sendotp = async (req, res) => {
   try {

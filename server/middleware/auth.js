@@ -5,6 +5,7 @@ const mongoose = require("mongoose");
 const User = require("../models/User");
 const Course = require("../models/Course");
 const Section = require("../models/Section");
+const { DEMO_EMAIL } = require("../utils/demoAccount");
 // Configuring dotenv to load environment variables from .env file
 dotenv.config();
 
@@ -43,6 +44,30 @@ exports.auth = async (req, res, next) => {
 			message: `Something Went Wrong While Validating the Token`,
 		});
 	}
+};
+
+// These values go straight into database lookups, so they must be plain text.
+// A query object like {"$ne": null} would match other people's accounts.
+exports.requireText = (...fields) => (req, res, next) => {
+	const bad = fields.find((f) => typeof req.body[f] !== "string" || !req.body[f]);
+	if (bad) {
+		return res
+			.status(400)
+			.json({ success: false, message: `Missing or invalid ${bad}` });
+	}
+	next();
+};
+
+// The demo account is shared, so one visitor must not be able to change it,
+// lock others out, or post in public. Put this after auth where there is one.
+exports.notDemo = (req, res, next) => {
+	if ((req.user?.email ?? req.body.email) === DEMO_EMAIL) {
+		return res.status(403).json({
+			success: false,
+			message: "The demo account can't do this. Create your own account to try it.",
+		});
+	}
+	next();
 };
 exports.isStudent = async (req, res, next) => {
 	try {

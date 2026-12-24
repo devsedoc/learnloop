@@ -37,7 +37,7 @@ export function updateDisplayPicture(token, formData) {
       dispatch(setUser(response.data.data))
     } catch (error) {
       console.log("UPDATE_DISPLAY_PICTURE_API API ERROR............", error)
-      toast.error("Could Not Update Display Picture")
+      toast.error(error?.response?.data?.message || "Could Not Update Display Picture")
     }
     toast.dismiss(toastId)
   }
@@ -66,7 +66,7 @@ export function updateProfile(token, formData) {
       return true
     } catch (error) {
       console.log("UPDATE_PROFILE_API API ERROR............", error)
-      toast.error("Could Not Update Profile")
+      toast.error(error?.response?.data?.message || "Could Not Update Profile")
     }
     toast.dismiss(toastId)
     return false
@@ -113,7 +113,7 @@ export function deleteProfile(token, navigate) {
       dispatch(logout(navigate))
     } catch (error) {
       console.log("DELETE_PROFILE_API API ERROR............", error)
-      toast.error("Could Not Delete Profile")
+      toast.error(error?.response?.data?.message || "Could Not Delete Profile")
     }
     toast.dismiss(toastId)
   }

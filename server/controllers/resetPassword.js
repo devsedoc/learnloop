@@ -73,10 +73,13 @@ exports.resetPassword = async (req, res) => {
       })
     }
     const encryptedPassword = await bcrypt.hash(password, 10)
-    await User.findOneAndUpdate(
-      { token: token },
-      { password: encryptedPassword },
-      { new: true }
+    // Clear the token too, so each link works only once
+    await User.updateOne(
+      { _id: userDetails._id },
+      {
+        $set: { password: encryptedPassword },
+        $unset: { token: 1, resetPasswordExpires: 1 },
+      }
     )
     res.json({
       success: true,

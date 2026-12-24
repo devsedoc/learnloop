@@ -10,6 +10,7 @@ const {
   SENDOTP_API,
   SIGNUP_API,
   LOGIN_API,
+  DEMO_LOGIN_API,
   RESETPASSTOKEN_API,
   RESETPASSWORD_API,
 } = endpoints
@@ -123,6 +124,32 @@ export function login(email, password, navigate) {
     } catch (error) {
       console.log("LOGIN API ERROR............", error)
       toast.error("Login Failed")
+    }
+    dispatch(setLoading(false))
+    toast.dismiss(toastId)
+  }
+}
+
+// Signs the visitor into the shared demo student account
+export function demoLogin(navigate) {
+  return async (dispatch) => {
+    const toastId = toast.loading("Opening the demo. This can take up to a minute.")
+    dispatch(setLoading(true))
+    try {
+      const { data } = await apiConnector("POST", DEMO_LOGIN_API)
+      const { token, user } = data
+      dispatch(setToken(token))
+      dispatch(
+        setUser({
+          ...user,
+          image: `https://api.dicebear.com/5.x/initials/svg?seed=${user.firstName} ${user.lastName}`,
+        })
+      )
+      localStorage.setItem("token", JSON.stringify(token))
+      // OpenRoute sends signed-in visitors to their profile, so go after that
+      setTimeout(() => navigate("/dashboard/enrolled-courses"))
+    } catch (error) {
+      toast.error("Could not open the demo account. Please try again.")
     }
     dispatch(setLoading(false))
     toast.dismiss(toastId)
