@@ -59,18 +59,21 @@ function StepList({ title, steps }) {
 
 function Home() {
   const [topics, setTopics] = useState([])
+  const [status, setStatus] = useState("loading")
+
+  const loadTopics = async () => {
+    setStatus("loading")
+    try {
+      const res = await apiConnector("GET", categories.CATEGORIES_API)
+      setTopics((res?.data?.data || []).filter((c) => c?.courses?.length > 0))
+      setStatus("ready")
+    } catch (error) {
+      setStatus("failed")
+    }
+  }
 
   useEffect(() => {
-    ;(async () => {
-      try {
-        const res = await apiConnector("GET", categories.CATEGORIES_API)
-        setTopics(
-          (res?.data?.data || []).filter((c) => c?.courses?.length > 0)
-        )
-      } catch (error) {
-        setTopics([])
-      }
-    })()
+    loadTopics()
   }, [])
 
   return (
@@ -103,11 +106,31 @@ function Home() {
         </div>
       </section>
 
-      {/* Topics, shown only when the catalogue has courses */}
-      {topics.length > 0 && (
+      {/* Topics, hidden only when the catalogue has no courses */}
+      {(status !== "ready" || topics.length > 0) && (
         <section className="border-b border-richblack-700">
           <div className="mx-auto w-11/12 max-w-maxContent py-12">
             <h2 className="text-2xl font-semibold">Courses by topic</h2>
+            <div role="status" className="text-richblack-50">
+              {status === "loading" && (
+                <p className="mt-6">
+                  Loading courses. The first visit can take up to a minute while
+                  the server wakes up.
+                </p>
+              )}
+              {status === "failed" && (
+                <p className="mt-6">
+                  The courses didn't load.{" "}
+                  <button
+                    type="button"
+                    onClick={loadTopics}
+                    className="font-medium text-yellow-50 hover:underline"
+                  >
+                    Try again
+                  </button>
+                </p>
+              )}
+            </div>
             <ul className="mt-6 flex flex-wrap gap-3">
               {topics.map((topic) => (
                 <li key={topic._id}>

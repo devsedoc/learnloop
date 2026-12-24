@@ -77,7 +77,7 @@ exports.paymentSuccessEmail = (name, amount, orderId, paymentId) => {
                 <p>Your Order ID is <b>${orderId}</b></p>
             </div>
             <div class="support">If you have any questions or need assistance, please feel free to reach out to us at <a
-                    href="mailto:devangsharma200623@gmail.com">devangsharma200623@gmail.com</a>. We are here to help!</div>
+                    href="mailto:devaangsharmaa@gmail.com">devaangsharmaa@gmail.com</a>. We are here to help!</div>
         </div>
     </body>
     

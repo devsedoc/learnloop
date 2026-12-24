@@ -18,22 +18,28 @@ import { apiConnector } from "../../services/apiConnector"
 import { ratingsEndpoints } from "../../services/apis"
 
 function ReviewSlider() {
-  const [reviews, setReviews] = useState([])
+  const [reviews, setReviews] = useState(null)
   const truncateWords = 15
 
   useEffect(() => {
     ;(async () => {
-      const { data } = await apiConnector(
-        "GET",
-        ratingsEndpoints.REVIEWS_DETAILS_API
-      )
-      if (data?.success) {
-        setReviews(data?.data)
+      try {
+        const { data } = await apiConnector(
+          "GET",
+          ratingsEndpoints.REVIEWS_DETAILS_API
+        )
+        setReviews(data?.data || [])
+      } catch (error) {
+        setReviews([])
       }
     })()
   }, [])
 
-  if (!reviews?.length) {
+  if (!reviews) {
+    return <p className="mt-5 text-richblack-50">Loading reviews...</p>
+  }
+
+  if (!reviews.length) {
     return (
       <p className="mt-5 text-richblack-50">
         No reviews yet. They appear here once students rate a course.

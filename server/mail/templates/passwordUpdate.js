@@ -66,7 +66,7 @@ exports.passwordUpdated = (email, name) => {
             </div>
             <div class="support">If you have any questions or need further assistance, please feel free to reach out to us
                 at
-                <a href="mailto:devangsharma200623@gmail.com">devangsharma200623@gmail.com</a>. We are here to help!
+                <a href="mailto:devaangsharmaa@gmail.com">devaangsharmaa@gmail.com</a>. We are here to help!
             </div>
         </div>
     </body>

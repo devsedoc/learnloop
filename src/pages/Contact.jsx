@@ -7,8 +7,8 @@ const channels = [
   {
     icon: FiMail,
     label: "Email",
-    value: "devangsharma200623@gmail.com",
-    href: "mailto:devangsharma200623@gmail.com",
+    value: "devaangsharmaa@gmail.com",
+    href: "mailto:devaangsharmaa@gmail.com",
   },
   {
     icon: FiGithub,

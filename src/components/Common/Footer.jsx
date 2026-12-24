@@ -31,7 +31,7 @@ const socials = [
   },
   {
     icon: FiMail,
-    href: "mailto:devangsharma200623@gmail.com",
+    href: "mailto:devaangsharmaa@gmail.com",
     label: "Email",
   },
 ]
