@@ -26,7 +26,7 @@ exports.createSection = async (req, res) => {
           courseContent: newSection._id,
         },
       },
-      { new: true }
+      { returnDocument: "after" }
     )
       .populate({
         path: "courseContent",
@@ -59,7 +59,7 @@ exports.updateSection = async (req, res) => {
     const section = await Section.findByIdAndUpdate(
       sectionId,
       { sectionName },
-      { new: true }
+      { returnDocument: "after" }
     )
     const course = await Course.findById(courseId)
       .populate({

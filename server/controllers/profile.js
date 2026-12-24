@@ -75,7 +75,7 @@ exports.deleteAccount = async (req, res) => {
       await Course.findByIdAndUpdate(
         courseId,
         { $pull: { studentsEnroled: id } },
-        { new: true }
+        { returnDocument: "after" }
       )
     }
     // Now Delete User
@@ -126,7 +126,7 @@ exports.updateDisplayPicture = async (req, res) => {
     const updatedProfile = await User.findByIdAndUpdate(
       { _id: userId },
       { image: image.secure_url },
-      { new: true }
+      { returnDocument: "after" }
     )
     res.send({
       success: true,

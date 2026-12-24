@@ -20,7 +20,7 @@ exports.resetPasswordToken = async (req, res) => {
         token: token,
         resetPasswordExpires: Date.now() + 3600000,
       },
-      { new: true }
+      { returnDocument: "after" }
     )
 
     // Frontend URL comes from env (FRONTEND_URL on Render), no trailing slash

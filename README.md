@@ -116,7 +116,7 @@ learnloop/
 
 Install the following:
 
-- Node.js 18 or newer, and npm
+- Node.js 20.19 or newer, and npm
 - A MongoDB database (MongoDB Atlas or a local MongoDB instance)
 - Git
 

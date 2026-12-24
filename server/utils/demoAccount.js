@@ -52,7 +52,7 @@ async function prepare() {
   return User.findByIdAndUpdate(
     user._id,
     { $addToSet: { courses: { $each: courses } } },
-    { new: true }
+    { returnDocument: "after" }
   ).populate("additionalDetails")
 }
 

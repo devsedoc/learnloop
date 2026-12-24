@@ -36,7 +36,7 @@ exports.createSubSection = async (req, res) => {
     const updatedSection = await Section.findByIdAndUpdate(
       { _id: sectionId },
       { $push: { subSection: SubSectionDetails._id } },
-      { new: true }
+      { returnDocument: "after" }
     ).populate("subSection")
 
     // Return the updated section in the response

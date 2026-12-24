@@ -77,7 +77,7 @@ async function addCourse(c, instructor) {
   const category = await Category.findOneAndUpdate(
     { name: c.topic },
     { $setOnInsert: { description: TOPICS[c.topic], courses: [] } },
-    { upsert: true, new: true }
+    { upsert: true, returnDocument: "after" }
   )
   const courseContent = []
   for (const [sectionName, lectures] of c.sections) {

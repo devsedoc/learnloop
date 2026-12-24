@@ -343,7 +343,7 @@ const enrollStudents = async (courses, userId) => {
     const courseProgress = await CourseProgress.findOneAndUpdate(
       { courseID: courseId, userId },
       { $setOnInsert: { completedVideos: [] } },
-      { upsert: true, new: true }
+      { upsert: true, returnDocument: "after" }
     );
 
     await User.findByIdAndUpdate(userId, {
