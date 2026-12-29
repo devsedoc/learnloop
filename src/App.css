@@ -20,7 +20,7 @@ body {
 }
 
 *::-webkit-scrollbar-track {
-  background: #0B0B0F;
+  background: #1E3F37;
 }
 
 *::-webkit-scrollbar-thumb {
@@ -57,5 +57,5 @@ details > summary::-webkit-details-marker {
   @apply rounded-lg border border-richblack-600 bg-richblack-800 p-3 text-base text-richblack-5 transition-colors duration-150 placeholder:text-richblack-200 focus:border-yellow-50 focus:outline-none focus:ring-1 focus:ring-yellow-50 disabled:cursor-not-allowed disabled:opacity-60;
 }
 .form-error {
-  @apply text-sm text-pink-200;
+  @apply text-sm text-pink-50;
 }

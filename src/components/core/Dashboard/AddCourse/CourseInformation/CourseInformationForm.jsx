@@ -224,7 +224,7 @@ export default function CourseInformationForm() {
               <HiOutlineSparkles aria-hidden="true" />
               {drafting ? "Drafting..." : "Draft description with AI"}
             </button>
-            <span className="text-xs text-richblack-300">
+            <span className="text-xs text-richblack-100">
               Fills the description and learning points below from your title.
             </span>
           </div>

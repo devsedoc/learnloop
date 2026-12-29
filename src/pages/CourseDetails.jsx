@@ -10,6 +10,7 @@ import CourseDetailsCard from "../components/core/Course/CourseDetailsCard"
 import { formatDate } from "../services/formatDate"
 import { fetchCourseDetails } from "../services/operations/courseDetailsAPI"
 import { BuyCourse } from "../services/operations/studentFeaturesAPI"
+import courseImage from "../utils/courseImage"
 
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`
 
@@ -151,7 +152,7 @@ export default function CourseDetails() {
               )}
             </nav>
             <img
-              src={course.thumbnail}
+              src={courseImage(course)}
               alt=""
               className="mt-5 aspect-video w-full rounded-lg object-cover lg:hidden"
             />

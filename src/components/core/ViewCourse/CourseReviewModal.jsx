@@ -91,7 +91,7 @@ export default function CourseReviewModal({ setReviewModal }) {
                       setRatingError(false)
                     }}
                     className={`px-1 text-3xl leading-none transition-colors duration-100 ${
-                      n <= shown ? "text-yellow-50" : "text-richblack-500"
+                      n <= shown ? "text-yellow-50" : "text-richblack-100"
                     }`}
                   >
                     ★

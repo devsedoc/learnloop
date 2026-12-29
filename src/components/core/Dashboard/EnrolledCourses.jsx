@@ -3,6 +3,7 @@ import { useSelector } from "react-redux"
 import { Link } from "react-router-dom"
 
 import { getUserEnrolledCourses } from "../../../services/operations/profileAPI"
+import courseImage from "../../../utils/courseImage"
 
 function firstLecturePath(course) {
   const section = course.courseContent?.[0]
@@ -55,7 +56,7 @@ export default function EnrolledCourses() {
                 className="flex flex-col gap-4 border-b border-richblack-800 py-5 sm:flex-row sm:items-center"
               >
                 <img
-                  src={course.thumbnail}
+                  src={courseImage(course)}
                   alt=""
                   className="aspect-video w-full shrink-0 rounded-md object-cover sm:w-40"
                 />

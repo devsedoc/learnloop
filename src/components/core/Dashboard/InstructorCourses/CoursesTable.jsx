@@ -9,6 +9,7 @@ import {
 } from "../../../../services/operations/courseDetailsAPI"
 import { COURSE_STATUS } from "../../../../utils/constants"
 import ConfirmationModal from "../../../Common/ConfirmationModal"
+import courseImage from "../../../../utils/courseImage"
 
 const rupees = (n) => (n ? `₹${Number(n).toLocaleString("en-IN")}` : "Free")
 
@@ -86,7 +87,7 @@ export default function CoursesTable({ courses, setCourses }) {
                 <td className="py-5 pr-4">
                   <div className="flex flex-col gap-4 sm:flex-row">
                     <img
-                      src={course.thumbnail}
+                      src={courseImage(course)}
                       alt=""
                       className="aspect-video w-full shrink-0 rounded-md object-cover sm:w-40"
                     />
@@ -133,7 +134,7 @@ export default function CoursesTable({ courses, setCourses }) {
                       type="button"
                       disabled={!!deletingId}
                       onClick={() => askToDelete(course)}
-                      className="rounded-lg px-3 py-2 font-medium text-pink-200 transition-colors duration-150 hover:bg-richblack-800 active:bg-richblack-700 disabled:cursor-not-allowed disabled:opacity-50"
+                      className="rounded-lg px-3 py-2 font-medium text-pink-50 transition-colors duration-150 hover:bg-richblack-800 active:bg-richblack-700 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       {isDeleting ? "Deleting..." : "Delete"}
                     </button>

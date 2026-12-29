@@ -4,6 +4,7 @@ import { Link } from "react-router-dom"
 
 import { fetchInstructorCourses } from "../../../services/operations/courseDetailsAPI"
 import { getInstructorData } from "../../../services/operations/profileAPI"
+import courseImage from "../../../utils/courseImage"
 
 const rupees = (n) => `₹${Number(n || 0).toLocaleString("en-IN")}`
 
@@ -102,7 +103,7 @@ export default function Instructor() {
                     <td className="py-4 sm:pr-4">
                       <div className="flex items-center gap-4">
                         <img
-                          src={course.thumbnail}
+                          src={courseImage(course)}
                           alt=""
                           className="h-12 w-20 shrink-0 rounded-md object-cover"
                         />

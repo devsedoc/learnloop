@@ -1,10 +1,19 @@
 import { useState } from "react"
 import { Link } from "react-router-dom"
 
-// The centred card every auth screen sits in.
+import deskImg from "../../../assets/Images/study-desk.svg"
+
+// The card every auth screen sits in, with the desk picture beside it on wide screens.
 export function AuthCard({ title, children, footer }) {
   return (
-    <div className="grid min-h-[calc(100vh-4rem)] place-items-center px-4 py-12">
+    <div className="mx-auto grid min-h-[calc(100vh-4rem)] max-w-maxContent place-items-center gap-12 px-4 py-12 lg:w-11/12 lg:grid-cols-2 lg:px-0">
+      <img
+        src={deskImg}
+        alt=""
+        width={640}
+        height={520}
+        className="hidden h-auto w-full rounded-2xl lg:block"
+      />
       <div className="w-full max-w-[480px] rounded-xl border border-richblack-700 bg-richblack-800 p-6 sm:p-10">
         <h1 className="text-3xl font-semibold leading-tight text-richblack-5">{title}</h1>
         {children}

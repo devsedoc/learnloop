@@ -1,5 +1,6 @@
 import { FiGithub, FiLinkedin, FiMail } from "react-icons/fi"
 
+import messageImg from "../assets/Images/message.svg"
 import Footer from "../components/Common/Footer"
 import ContactUsForm from "../components/core/ContactUsPage/ContactUsForm"
 
@@ -60,13 +61,22 @@ function Contact() {
           </ul>
         </div>
 
-        <div className="rounded-xl border border-richblack-700 bg-richblack-800 p-8 sm:p-10">
-          <h2 className="text-2xl font-semibold">Send a message</h2>
-          <p className="mt-2 text-sm text-richblack-100">
-            You will get a confirmation email once it is sent.
-          </p>
-          <div className="mt-7">
-            <ContactUsForm />
+        <div className="overflow-hidden rounded-xl border border-richblack-700 bg-richblack-800">
+          <img
+            src={messageImg}
+            alt=""
+            width={560}
+            height={220}
+            className="h-auto w-full"
+          />
+          <div className="p-8 sm:p-10">
+            <h2 className="text-2xl font-semibold">Send a message</h2>
+            <p className="mt-2 text-sm text-richblack-100">
+              You will get a confirmation email once it is sent.
+            </p>
+            <div className="mt-7">
+              <ContactUsForm />
+            </div>
           </div>
         </div>
       </section>

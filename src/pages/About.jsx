@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom"
 
+import learningImg from "../assets/Images/learning.svg"
+import teachingImg from "../assets/Images/teaching.svg"
 import Footer from "../components/Common/Footer"
 import ContactUsForm from "../components/core/ContactUsPage/ContactUsForm"
 
@@ -33,6 +35,7 @@ const stack = [
 const roles = [
   {
     name: "Students",
+    image: learningImg,
     points: [
       "Browse courses by category",
       "Add courses to a cart and pay",
@@ -42,6 +45,7 @@ const roles = [
   },
   {
     name: "Instructors",
+    image: teachingImg,
     points: [
       "Create courses with sections and lectures",
       "Upload thumbnails and lecture video",
@@ -73,10 +77,17 @@ function About() {
         {roles.map((role) => (
           <div
             key={role.name}
-            className="rounded-xl border border-richblack-700 bg-richblack-800 p-8"
+            className="overflow-hidden rounded-xl border border-richblack-700 bg-richblack-800"
           >
-            <h2 className="text-2xl font-semibold">{role.name} can</h2>
-            <ul className="mt-5 flex flex-col gap-3">
+            <img
+              src={role.image}
+              alt=""
+              width={560}
+              height={220}
+              className="h-auto w-full"
+            />
+            <h2 className="px-8 pt-8 text-2xl font-semibold">{role.name} can</h2>
+            <ul className="flex flex-col gap-3 px-8 pb-8 pt-5">
               {role.points.map((point) => (
                 <li key={point} className="flex items-start gap-3">
                   <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-yellow-50"></span>
