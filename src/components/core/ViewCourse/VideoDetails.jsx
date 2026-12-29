@@ -8,6 +8,7 @@ import { BigPlayButton, Player } from "video-react"
 import { markLectureAsComplete } from "../../../services/operations/courseDetailsAPI"
 import { updateCompletedLectures } from "../../../slices/viewCourseSlice"
 import IconBtn from "../../Common/IconBtn"
+import courseImage from "../../../utils/courseImage"
 
 export default function VideoDetails() {
   const { courseId, sectionId, subSectionId } = useParams()
@@ -52,7 +53,7 @@ export default function VideoDetails() {
     return (
       <div>
         <img
-          src={courseEntireData?.thumbnail}
+          src={courseImage(courseEntireData)}
           alt=""
           className="aspect-video w-full rounded-lg object-cover"
         />

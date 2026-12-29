@@ -8,6 +8,7 @@ import { addToCart } from "../../../slices/cartSlice"
 import { ACCOUNT_TYPE } from "../../../utils/constants"
 import IconBtn from "../../Common/IconBtn"
 import { rupees } from "../Catalog/Course_Card"
+import courseImage from "../../../utils/courseImage"
 
 // Price and the buy / cart actions. Used once per page; the parent decides
 // where it sits (beside the header on desktop, under it on phones).
@@ -40,7 +41,7 @@ export default function CourseDetailsCard({ course, requireLogin, handleBuyCours
   return (
     <div className="rounded-lg border border-richblack-700 bg-richblack-800 p-5">
       <img
-        src={course.thumbnail}
+        src={courseImage(course)}
         alt=""
         className="hidden aspect-video w-full rounded-md object-cover lg:block"
       />

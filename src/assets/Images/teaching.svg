@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220">
+  <rect width="560" height="220" fill="#3f7f6f"/>
+  <rect y="182" width="560" height="38" fill="#2f6358"/>
+  <!-- camera -->
+  <path d="M146 128l-34 54M146 128l34 54M146 128v54" stroke="#11231f" stroke-width="7" stroke-linecap="round"/>
+  <rect x="92" y="62" width="104" height="66" rx="10" fill="#11231f"/>
+  <path d="M196 84l30-14v50l-30-14z" fill="#d8d2c2"/>
+  <circle cx="122" cy="48" r="17" fill="#d8d2c2"/><circle cx="122" cy="48" r="6" fill="#24443d"/><circle cx="162" cy="48" r="17" fill="#d8d2c2"/><circle cx="162" cy="48" r="6" fill="#24443d"/>
+  <circle cx="112" cy="80" r="5" fill="#d9795d"/><rect x="108" y="104" width="44" height="7" rx="3.5" fill="#3d5f57"/>
+  <!-- course outline -->
+  <rect x="268" y="36" width="212" height="146" rx="10" fill="#f3eee1"/>
+  <rect x="284" y="52" width="92" height="8" rx="4" fill="#24443d"/>
+  <g fill="#e4dcc9"><rect x="284" y="72" width="180" height="26" rx="5"/><rect x="284" y="104" width="180" height="26" rx="5"/></g>
+  <path d="M294 79l9 6-9 6zM294 111l9 6-9 6z" fill="#0d9467"/>
+  <g fill="#8a8574"><rect x="314" y="82" width="86" height="6" rx="3"/><rect x="314" y="114" width="64" height="6" rx="3"/></g>
+  <rect x="285" y="137" width="178" height="28" rx="5" fill="none" stroke="#0d9467" stroke-width="2" stroke-dasharray="6 5"/>
+  <path d="M374 144v14M367 151h14" stroke="#0d9467" stroke-width="3" stroke-linecap="round"/>
+</svg>

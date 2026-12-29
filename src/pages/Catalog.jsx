@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import { Link, useParams } from "react-router-dom"
 
+import learningImg from "../assets/Images/learning.svg"
 import Footer from "../components/Common/Footer"
 import CourseCard from "../components/core/Catalog/Course_Card"
 import { apiConnector } from "../services/apiConnector"
@@ -30,7 +31,9 @@ export default function Catalog() {
     ;(async () => {
       try {
         const res = await apiConnector("GET", categories.CATEGORIES_API)
-        const category = res?.data?.data?.find((c) => slug(c.name) === catalogName)
+        const category = res?.data?.data?.find(
+          (c) => slug(c.name) === catalogName
+        )
         if (!category) {
           if (!cancelled) setPage("not-found")
           return
@@ -59,14 +62,19 @@ export default function Catalog() {
       <>
         <div className="mx-auto w-11/12 max-w-maxContent py-16">
           <h1 className="text-3xl font-semibold text-richblack-5">
-            {page === "not-found" ? "No such topic" : "Courses couldn't be loaded"}
+            {page === "not-found"
+              ? "No such topic"
+              : "Courses couldn't be loaded"}
           </h1>
           <p className="mt-3 text-richblack-50">
             {page === "not-found"
               ? "This topic doesn't exist, or it has been renamed."
               : "Check your connection and refresh the page."}
           </p>
-          <Link to="/" className="mt-6 inline-block font-medium text-yellow-50 hover:underline">
+          <Link
+            to="/"
+            className="mt-6 inline-block font-medium text-yellow-50 hover:underline"
+          >
             Back to the home page
           </Link>
         </div>
@@ -82,22 +90,32 @@ export default function Catalog() {
 
   return (
     <>
-      <section className="border-b border-richblack-700">
-        <div className="mx-auto w-11/12 max-w-maxContent py-12">
-          <nav aria-label="Breadcrumb" className="text-sm text-richblack-100">
-            <Link to="/" className="hover:text-richblack-5 hover:underline">
-              Home
-            </Link>{" "}
-            / <span className="text-richblack-5">{selectedCategory?.name}</span>
-          </nav>
-          <h1 className="mt-3 text-3xl font-semibold text-richblack-5 sm:text-4xl">
-            {selectedCategory?.name}
-          </h1>
-          {selectedCategory?.description && (
-            <p className="mt-3 max-w-[720px] text-lg text-richblack-50">
-              {selectedCategory.description}
-            </p>
-          )}
+      <section className="border-b border-richblack-700 bg-richblack-800">
+        <div className="mx-auto grid w-11/12 max-w-maxContent items-center gap-8 py-10 md:grid-cols-[1fr_400px]">
+          <div>
+            <nav aria-label="Breadcrumb" className="text-sm text-richblack-100">
+              <Link to="/" className="hover:text-richblack-5 hover:underline">
+                Home
+              </Link>{" "}
+              /{" "}
+              <span className="text-richblack-5">{selectedCategory?.name}</span>
+            </nav>
+            <h1 className="mt-3 text-3xl font-semibold text-richblack-5 sm:text-4xl">
+              {selectedCategory?.name}
+            </h1>
+            {selectedCategory?.description && (
+              <p className="mt-3 max-w-[720px] text-lg text-richblack-50">
+                {selectedCategory.description}
+              </p>
+            )}
+          </div>
+          <img
+            src={learningImg}
+            alt=""
+            width={560}
+            height={220}
+            className="hidden h-auto w-full rounded-xl md:block"
+          />
         </div>
       </section>
 

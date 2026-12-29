@@ -58,7 +58,7 @@ export default function NestedView({ handleChangeEditSectionName }) {
                 </button>
                 <button
                   type="button"
-                  className={`${smallBtn} text-pink-200`}
+                  className={`${smallBtn} text-pink-50`}
                   onClick={() =>
                     setConfirmationModal({
                       text1: `Delete "${section.sectionName}"?`,
@@ -104,7 +104,7 @@ export default function NestedView({ handleChangeEditSectionName }) {
                     </button>
                     <button
                       type="button"
-                      className={`${smallBtn} text-pink-200`}
+                      className={`${smallBtn} text-pink-50`}
                       onClick={() =>
                         setConfirmationModal({
                           text1: `Delete "${lecture.title}"?`,

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom"
 
 import GetAvgRating from "../../../utils/avgRating"
+import courseImage from "../../../utils/courseImage"
 
 export const rupees = (n) => (n ? `₹${Number(n).toLocaleString("en-IN")}` : "Free")
 
@@ -22,7 +23,7 @@ export default function Course_Card({ course }) {
       className="group block rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-yellow-50"
     >
       <img
-        src={course?.thumbnail}
+        src={courseImage(course)}
         alt=""
         className="aspect-video w-full rounded-lg object-cover"
       />

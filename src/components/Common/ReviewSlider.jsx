@@ -51,7 +51,8 @@ function ReviewSlider() {
     <div className="text-white">
       <div className="my-[50px] h-[184px] max-w-maxContentTab lg:max-w-maxContent">
         <Swiper
-          slidesPerView={4}
+          slidesPerView={1}
+          breakpoints={{ 640: { slidesPerView: 2 }, 1024: { slidesPerView: 4 } }}
           spaceBetween={25}
           loop={true}
           freeMode={true}
@@ -65,7 +66,7 @@ function ReviewSlider() {
           {reviews.map((review, i) => {
             return (
               <SwiperSlide key={i}>
-                <div className="flex flex-col gap-3 bg-richblack-800 p-3 text-[14px] text-richblack-25">
+                <div className="flex h-full flex-col gap-3 rounded-lg border border-richblack-700 bg-richblack-800 p-4 text-[14px] text-richblack-25">
                   <div className="flex items-center gap-4">
                     <img
                       src={
@@ -78,7 +79,7 @@ function ReviewSlider() {
                     />
                     <div className="flex flex-col">
                       <h1 className="font-semibold text-richblack-5">{`${review?.user?.firstName} ${review?.user?.lastName}`}</h1>
-                      <h2 className="text-[12px] font-medium text-richblack-500">
+                      <h2 className="text-[12px] font-medium text-richblack-100">
                         {review?.course?.courseName}
                       </h2>
                     </div>
@@ -92,7 +93,7 @@ function ReviewSlider() {
                       : `${review?.review}`}
                   </p>
                   <div className="flex items-center gap-2 ">
-                    <h3 className="font-semibold text-yellow-100">
+                    <h3 className="font-semibold text-yellow-50">
                       {review.rating.toFixed(1)}
                     </h3>
                     <ReactStars

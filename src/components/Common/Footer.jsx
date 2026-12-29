@@ -1,6 +1,7 @@
 import { FiGithub, FiLinkedin, FiMail } from "react-icons/fi"
 import { Link } from "react-router-dom"
 
+import hillsImg from "../../assets/Images/evening-hills.svg"
 import Logo from "../../assets/Logo/learnloop.svg"
 
 const columns = [
@@ -38,7 +39,15 @@ const socials = [
 
 function Footer() {
   return (
-    <footer className="border-t border-richblack-800 bg-richblack-900">
+    <footer className="bg-richblack-900">
+      <img
+        src={hillsImg}
+        alt=""
+        width={1600}
+        height={260}
+        loading="lazy"
+        className="h-36 w-full object-cover object-bottom sm:h-56"
+      />
       <div className="mx-auto grid w-11/12 max-w-maxContent gap-10 py-10 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <img src={Logo} alt="Learnloop" width={168} height={32} />
