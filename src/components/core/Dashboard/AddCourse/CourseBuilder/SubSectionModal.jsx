@@ -7,6 +7,7 @@ import {
   updateSubSection,
 } from "../../../../../services/operations/courseDetailsAPI"
 import { setCourse } from "../../../../../slices/courseSlice"
+import sampleLecture from "../../../../../utils/sampleLecture"
 import IconBtn from "../../../../Common/IconBtn"
 import Upload from "../Upload"
 
@@ -144,8 +145,8 @@ export default function SubSectionModal({
             setValue={setValue}
             errors={errors}
             video
-            viewData={view ? modalData.videoUrl : null}
-            editData={edit ? modalData.videoUrl : null}
+            viewData={view ? sampleLecture(modalData).videoUrl : null}
+            editData={edit ? sampleLecture(modalData).videoUrl : null}
           />
 
           {view ? (
