@@ -9,6 +9,7 @@ import { markLectureAsComplete } from "../../../services/operations/courseDetail
 import { updateCompletedLectures } from "../../../slices/viewCourseSlice"
 import IconBtn from "../../Common/IconBtn"
 import courseImage from "../../../utils/courseImage"
+import sampleLecture from "../../../utils/sampleLecture"
 
 export default function VideoDetails() {
   const { courseId, sectionId, subSectionId } = useParams()
@@ -31,7 +32,7 @@ export default function VideoDetails() {
     [courseSectionData]
   )
   const index = lectures.findIndex((l) => l._id === subSectionId && l.sectionId === sectionId)
-  const lecture = lectures[index]
+  const lecture = sampleLecture(lectures[index])
   const prev = index > 0 ? lectures[index - 1] : null
   const next = index >= 0 && index < lectures.length - 1 ? lectures[index + 1] : null
   const complete = completedLectures.includes(subSectionId)
@@ -74,6 +75,7 @@ export default function VideoDetails() {
           playsInline
           onEnded={() => setVideoEnded(true)}
           src={lecture.videoUrl}
+          poster={lecture.poster}
         >
           <BigPlayButton position="center" />
           {videoEnded && (
