@@ -14,6 +14,7 @@ import {
   fetchCourseCategories,
 } from "../../../../../services/operations/courseDetailsAPI"
 import { setCourse, setStep } from "../../../../../slices/courseSlice"
+import courseImage from "../../../../../utils/courseImage"
 import { COURSE_STATUS } from "../../../../../utils/constants"
 import IconBtn from "../../../../Common/IconBtn"
 import Upload from "../Upload"
@@ -315,7 +316,7 @@ export default function CourseInformationForm() {
         register={register}
         setValue={setValue}
         errors={errors}
-        editData={editCourse ? course?.thumbnail : null}
+        editData={editCourse ? courseImage(course) : null}
       />
 
       <FormField

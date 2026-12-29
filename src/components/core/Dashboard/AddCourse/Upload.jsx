@@ -2,7 +2,7 @@ import { useEffect, useState } from "react"
 import { useDropzone } from "react-dropzone"
 
 import "video-react/dist/video-react.css"
-import { Player } from "video-react"
+import { BigPlayButton, Player } from "video-react"
 
 export default function Upload({
   name,
@@ -60,7 +60,9 @@ export default function Upload({
       {previewSource ? (
         <div>
           {video ? (
-            <Player aspectRatio="16:9" playsInline src={previewSource} />
+            <Player aspectRatio="16:9" playsInline src={previewSource}>
+              <BigPlayButton position="center" />
+            </Player>
           ) : (
             <img
               src={previewSource}
